@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1056168539675",
+    "project_id": "promododo-8f5dc",
+    "storage_bucket": "promododo-8f5dc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1056168539675:android:REPLACE_WITH_ACTUAL_ANDROID_APP_ID",
+        "android_client_info": {
+          "package_name": "com.promododo.mobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "REPLACE_WITH_ACTUAL_OAUTH_CLIENT_ID",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDpHzPC3iAfijhBykZObVklhAqpdDcpBro"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "REPLACE_WITH_ACTUAL_WEB_CLIENT_ID",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
