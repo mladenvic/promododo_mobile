@@ -13,6 +13,13 @@ class NotificationHandler {
   Future<void> initialize() async {
     if (_isInitialized) return;
 
+    // Skip local notifications on web as flutter_local_notifications is not supported
+    if (kIsWeb) {
+      debugPrint('Local notifications are not supported on web. Using browser notifications instead.');
+      _isInitialized = true;
+      return;
+    }
+
     const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
     const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: true,
@@ -43,6 +50,12 @@ class NotificationHandler {
   }
 
   Future<void> showNotification(RemoteMessage message) async {
+    if (kIsWeb) {
+      debugPrint('Web notification: ${message.notification?.title} - ${message.notification?.body}');
+      // On web, Firebase Cloud Messaging handles notifications automatically
+      return;
+    }
+
     const androidDetails = AndroidNotificationDetails(
       'promo_dodo_channel',
       'Promo Dodo Notifications',
@@ -77,6 +90,12 @@ class NotificationHandler {
     required String body,
     Map<String, String>? payload,
   }) async {
+    if (kIsWeb) {
+      debugPrint('Web local notification: $title - $body');
+      // On web, we could use the browser Notification API here if needed
+      return;
+    }
+
     const androidDetails = AndroidNotificationDetails(
       'promo_dodo_channel',
       'Promo Dodo Notifications',
@@ -113,6 +132,12 @@ class NotificationHandler {
     required DateTime scheduledTime,
     Map<String, String>? payload,
   }) async {
+    if (kIsWeb) {
+      debugPrint('Web scheduled notification: $title at $scheduledTime');
+      // Scheduled notifications not supported on web
+      return;
+    }
+
     const androidDetails = AndroidNotificationDetails(
       'promo_dodo_scheduled',
       'Scheduled Notifications',
@@ -146,10 +171,12 @@ class NotificationHandler {
   }
 
   Future<void> cancelNotification(int id) async {
+    if (kIsWeb) return;
     await _localNotifications.cancel(id);
   }
 
   Future<void> cancelAllNotifications() async {
+    if (kIsWeb) return;
     await _localNotifications.cancelAll();
   }
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
@@ -26,14 +27,18 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // Initialize AdMob
-  MobileAds.instance.initialize();
+  // Initialize AdMob (mobile only)
+  if (!kIsWeb) {
+    MobileAds.instance.initialize();
+  }
 
   // Set up Firebase Analytics
   FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
 
-  // Set up background message handler
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  // Set up background message handler (mobile only)
+  if (!kIsWeb) {
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  }
 
   runApp(const PromoDodoApp());
 }

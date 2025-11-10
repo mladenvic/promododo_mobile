@@ -1,12 +1,12 @@
 {
-    "name": "promo_dodo_mobile",
-    "short_name": "promo_dodo_mobile",
+    "name": "Promo Dodo",
+    "short_name": "Promo Dodo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#FF6B6B",
+    "theme_color": "#FF6B6B",
+    "description": "Exclusive flash sales and promotional deals",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
