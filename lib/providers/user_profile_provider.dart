@@ -157,11 +157,23 @@ class UserProfileProvider with ChangeNotifier {
     String? city,
     bool locationEnabled = false,
   }) async {
-    if (_userProfile == null) return;
-
     try {
       _setLoading(true);
       _clearError();
+
+      // If profile is not loaded, try to load it from the current user
+      if (_userProfile == null) {
+        final currentUser = _authService.currentUser;
+        if (currentUser == null) {
+          throw Exception('No user is currently signed in');
+        }
+
+        _userProfile = await _authService.getUserProfile(currentUser.uid);
+
+        if (_userProfile == null) {
+          throw Exception('Failed to load user profile');
+        }
+      }
 
       final updatedProfile = _userProfile!.copyWith(
         gender: gender,

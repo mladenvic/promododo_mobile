@@ -6,6 +6,7 @@ import '../../models/user_profile.dart';
 import '../../config/app_config.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/loading_overlay.dart';
+import '../app_wrapper.dart';
 
 class InterestsSelectionScreen extends StatefulWidget {
   final Gender gender;
@@ -96,8 +97,12 @@ class _InterestsSelectionScreenState extends State<InterestsSelectionScreen>
           ),
         );
 
-        // AppWrapper will automatically navigate to MainNavigationScreen
-        // when it detects the profile is complete
+        // Navigate back to root to let AppWrapper show MainNavigationScreen
+        // Use pushAndRemoveUntil to clear the navigation stack
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => const AppWrapper()),
+          (route) => false,
+        );
       }
     } catch (e) {
       print('DEBUG: Error during setup: $e');
